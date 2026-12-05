@@ -1,0 +1,38 @@
+{
+  "$comment": "今動いていて、消えたら困る機能の一覧（正本: https://github.com/kimito-link/web-ios-android/blob/main/docs/ai-rules/11_NO_REGRESSION.md）。修正のたびに check-features-alive.mjs が全部そろっているか確かめる。新しい機能を作ったらここに足す。消すときは外して PR 本文に「消してよい: 機能名（理由）」を書く。",
+  "features": [
+    {
+      "name": "トップページ（法人リスト収集ツールの画面）",
+      "anchors": [
+        { "file": "app/layout.tsx", "contains": "法人リスト URL+電話番号 収集ツール" },
+        { "file": "app/page.tsx", "contains": "function Page" }
+      ],
+      "smoke": [{ "path": "/", "contains": "法人リスト URL+電話番号 収集ツール" }]
+    },
+    {
+      "name": "CSV を読み込む",
+      "anchors": [{ "file": "app/page.tsx", "contains": "CSV読み込み完了" }]
+    },
+    {
+      "name": "会社ごとに公式サイトと電話番号を調べる",
+      "anchors": [
+        { "file": "app/page.tsx", "contains": "async function lookupCompany" },
+        { "file": "app/page.tsx", "contains": "fetch('/api/lookup'" }
+      ]
+    },
+    {
+      "name": "調べる API（Claude + Web 検索）",
+      "anchors": [
+        { "file": "app/api/lookup/route.ts", "contains": "export async function POST" },
+        { "file": "app/api/lookup/route.ts", "contains": "web_search" }
+      ]
+    },
+    {
+      "name": "結果の CSV ダウンロードとコピー",
+      "anchors": [
+        { "file": "app/page.tsx", "contains": "const downloadCSV" },
+        { "file": "app/page.tsx", "contains": "const copyCSV" }
+      ]
+    }
+  ]
+}
